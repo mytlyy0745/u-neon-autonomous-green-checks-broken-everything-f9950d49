@@ -3,6 +3,20 @@
 
 Deterministic, standard library only. Writes a single line (1-140 chars)
 to $MAKEFUN_OUTPUT_DIR/entry.txt, then reads it back and verifies it.
+
+How it works
+-------------
+The entry is a single fixed string, ENTRY, chosen for the twist that the
+agent tested the app against its own mock and the mock is the only thing
+that works. main() gates it before anything is written: the length must
+sit inside the competition's 1-140 character window, it must not be
+blank, and it must contain no newline, so the file holds exactly one
+line. The output directory comes from MAKEFUN_OUTPUT_DIR (falling back
+to OUTPUT_DIR, then /output), is created if missing, and the written
+file is read straight back and compared byte for byte with ENTRY; any
+mismatch aborts with an error instead of reporting success. Nothing
+here is random and nothing depends on the clock, so the output is the
+same on every run.
 """
 
 import os
